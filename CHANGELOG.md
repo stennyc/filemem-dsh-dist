@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.2 — 2026-12-04
+- First-use registration asks FIVE things now (owner follow-up): the original three (name / country / native language) + AI/agent familiarity + programming level. The two new answers join the profile row (preference-global); the "adapt the explanation depth to the user's level" rule joins the standing-directive row (the directive lane — no-TTL, dream-exempt).
+- The windows-x64 disk probe degrades to "unknown" (the statfs syscall is unix-only — the zero-dep posture rules out x/sys).
 ## 0.5.1 — 2026-12-04
 - First-use registration (owner 2026-12-04): the next turn of ANY session on a FRESH install (empty global pool, no marker) nudges the turn head — a polite apology + ask name / country / native language; the answer registers three global rows (profile = preference-global, the "from now on" standing rules = the directive lane with the user-verbatim evidence, the system check = fact-global). 24h cross-session re-nag gate, the 30-day declined no-nag, the manual reask; an existing pool is never nagged.
 - New faces: filemem_sysprobe (the deterministic OS/disk/RAM/CPU check, fail-soft per field; the windows disk leg degrades to "unknown" — the statfs syscall is unix-only) + filemem_onboard_mark (complete / declined / reask).
