@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 — 2026-12-03
+- New standing-directive lane (owner 2026-12-03): user-confirmed instruction-level rules (the user-verbatim evidence wall — LLM inference can never reach it) inject at the turn head via their own section preface; the 口B ×3 correction-repeat proposes on the pending panel, the owner confirms / declines / retires (retirement is the only exit, supersede, owner-authorized lane-local) / merges cross-project copies.
+- Recall self-evolution lane: the deterministic co-use learner (learn_recall, zero LLM) + the recall_policy distiller (host-LLM draft loop with the min-N gate + guardrail clamps), per-workspace overlays + knobs file.
+- Capture self-evolution (P0/P1): the capture-habit distiller on the consolidation tick (opt-in, default off).
+- dsh-go ruling: profile/platform isolation RETIRED — filemem is a single global memory pool; source_profile is provenance only.
+- Dream-sync guards F1–F4: the autonomous LLM faces (dream merge/contradiction, the LLM reclass) stay OFF the directive lane; directives carry no auto-TTL and never enter the archive sweep.
 ## Unreleased
 - **Pitfall markers for resolved mistake memories (owner 2026-11-27
   「消解即坑位」ruling, D-LESSON-2 — amends the ②c "resolved/stale
