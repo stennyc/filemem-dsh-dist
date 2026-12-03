@@ -1,5 +1,7 @@
 # Changelog
 
+## 0.6.1 — 2026-12-04
+- Retrospective fixes (owner 复盘): (1) the source repo now carries a LICENSE with the kbs DERIVED-WORK notice (the ported rule cues are GPL + no-commercial; distribution must ship the kbs LICENSE files); (2) the first-use onboarding nudge now renders on the auto face's 0-hit path — a fresh install IS the 0-hit case, so the nudge was silently skipped on exactly the installs it was for (fixed + end-to-end smoke); (3) doc identity is content-only (the catch-rule stage + an explicit ingest of the same text dedup onto one pending doc, attributes merge last-writer); (4) ruling 4's learned co-use half: a session-scoped knowledge_search records memory↔KB co-use edges (global, no ws scope) and the retrieve-time learned expansion surfaces KB docs as neighbors; (5) documented the one-way version skew (0.6.x KB export rows are skipped by 0.5.x importers — memory rows still import).
 ## 0.6.0 — 2026-12-04
 - Built-in knowledge base (the standalone `stennyc/kbs` plugin now lives INSIDE filemem; the write side is ported, the heavy Pyterrier/BM25 engine is not): PENDING→gold lifecycle behind the owner gate, tool-only gold search (never auto-injected), the kbs-verbatim controlled doc_kind/topic vocab, a post-catch pure-rules auto-ingest leg (zero LLM), knowledge in the export/PG medium, and dream/associate now link knowledge docs to memory rows (the 联想 extends to the KB). Global, no isolation.
 ## 0.5.2 — 2026-12-04
