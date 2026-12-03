@@ -1,5 +1,7 @@
 # Changelog
 
+## 0.6.6 — 2026-12-04
+- Sixth-pass (widened) sweep: (1) aligned the distiller's co-use window with the read side — coUseWindow filtered out global KB edges (Workspace="") while expandLearnedAssociations expands them, so a workspace learned its association_boost WITHOUT the KB co-use signal its own retrieve consumed (the learn-use asymmetry the owner ruled "align"). coUseWindow now passes kb: endpoints like the reader. (2) KB staging concurrency: the pending.jsonl and gold entries.json read-modify-write windows were bare non-atomic (pending) / unique-tmp-but-unlocked (gold) — two concurrent stagings/promotes could clobber each other's append (a lost update). Both windows are now held under the house data.ShardLock (in-process mutex + cross-process O_EXCL .lock marker) with an atomic write, matching the 0.6.2 gold fix.
 ## 0.6.5 — 2026-12-04
 - Fifth-pass (widened) sweep — the shell-side sync hole: the 裁决 4 learned co-use leg added in 0.6.1 (knowledge_search records memory↔KB co-use when called with a session) was DEAD CODE in the real shell flow — the Go face drives it off args[session_id], but the shell tool spec never declared session_id and the handler only passed the model's args through, so the model never sent it and the shell never injected it (the isolated Go smoke passed, a false positive). Fix: the shell now auto-injects the calling session id (agentFromExec(ctx,exec).session.id, model-optional, explicit wins) into knowledge_search AND knowledge_ingest (whose session provenance stamp had the same fragility).
 ## 0.6.4 — 2026-12-04
