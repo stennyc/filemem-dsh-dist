@@ -1,8 +1,8 @@
-0fa540ca2c487bb5a0066776167cd11b614214f61450e950e1bff13b604a956c  filemem-dsh-0.5.2-darwin-arm64.tar.gz
-b6de2f732cb96c41c78fe782e969f35ee009e6c8b9a093ac9e34cbcafc6eedac  filemem-dsh-0.5.2-darwin-x64.tar.gz
-63e12d5312ef3c005ed5a19db4fc3daeadec0a5394e6c7ee2d9258e9a25d78d5  filemem-dsh-0.5.2-dshgo-linux-arm64.tar.gz
-37514b1281c5cb87acd15d4ab62a64ba62b7ed3464cc77f1db828525237d24c9  filemem-dsh-0.5.2-linux-arm64.tar.gz
-54c2a7bfa27cb349af71f0e41bd72a1bf54a819fa3832b7d3cbea3173004a0fe  filemem-dsh-0.5.2-rc1host-linux-arm64.tar.gz
-17d743bb544d728dfd00bac1d9aa1590d8923857fe116fb0b0fc2f686a7d280e  filemem-dsh-0.5.2-linux-x64.tar.gz
-79581f307463da0572c08e382e7f658f3ffcb5e0f404299f329f1796fa7d7503  filemem-dsh-0.5.2-rc1host-linux-x64.tar.gz
-dbe42bc0971de215bef415db82f812c8ba56d9dcc0273272c5ddb766b42327c0  filemem-dsh-0.5.2-windows-x64.tar.gz
+75c1bdae64abf7b7c853473c0f309a27c08636d3b38658e2d168fff7fe6bfe8d  filemem-dsh-0.6.0-darwin-arm64.tar.gz
+806aea7a415bb21172429403e428013602d963ed98c1b2d57bf825309e0bd808  filemem-dsh-0.6.0-darwin-x64.tar.gz
+4755da26b02a1b8db25c24c469a07e9687fd0172329099a880b6f79ae1aab21c  filemem-dsh-0.6.0-dshgo-linux-arm64.tar.gz
+47f50bfa93eea079075c19dec49558975832cc65ebe58af561107ac64ca340c1  filemem-dsh-0.6.0-linux-arm64.tar.gz
+029d7f5ee33e6168c31d2c5b1f66d6141cfb36d526b4c154d4ebd6b66865576d  filemem-dsh-0.6.0-rc1host-linux-arm64.tar.gz
+29c528f5f72b6df32d57f2925cf6f2770c25139f03e0bc86817f385802e643c1  filemem-dsh-0.6.0-linux-x64.tar.gz
+57352e1bed173f08da7fc77be12ba4bb281f8baa7f2f405e362316a30240196f  filemem-dsh-0.6.0-rc1host-linux-x64.tar.gz
+533504601077cfcc24f21b85d8753b0a483ad851170c6710e725b96688aed60b  filemem-dsh-0.6.0-windows-x64.tar.gz
