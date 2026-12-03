@@ -1,5 +1,7 @@
 # Changelog
 
+## 0.6.0 — 2026-12-04
+- Built-in knowledge base (the standalone `stennyc/kbs` plugin now lives INSIDE filemem; the write side is ported, the heavy Pyterrier/BM25 engine is not): PENDING→gold lifecycle behind the owner gate, tool-only gold search (never auto-injected), the kbs-verbatim controlled doc_kind/topic vocab, a post-catch pure-rules auto-ingest leg (zero LLM), knowledge in the export/PG medium, and dream/associate now link knowledge docs to memory rows (the 联想 extends to the KB). Global, no isolation.
 ## 0.5.2 — 2026-12-04
 - First-use registration asks FIVE things now (owner follow-up): the original three (name / country / native language) + AI/agent familiarity + programming level. The two new answers join the profile row (preference-global); the "adapt the explanation depth to the user's level" rule joins the standing-directive row (the directive lane — no-TTL, dream-exempt).
 - The windows-x64 disk probe degrades to "unknown" (the statfs syscall is unix-only — the zero-dep posture rules out x/sys).
