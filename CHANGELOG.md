@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.1 — 2026-12-04
+- First-use registration (owner 2026-12-04): the next turn of ANY session on a FRESH install (empty global pool, no marker) nudges the turn head — a polite apology + ask name / country / native language; the answer registers three global rows (profile = preference-global, the "from now on" standing rules = the directive lane with the user-verbatim evidence, the system check = fact-global). 24h cross-session re-nag gate, the 30-day declined no-nag, the manual reask; an existing pool is never nagged.
+- New faces: filemem_sysprobe (the deterministic OS/disk/RAM/CPU check, fail-soft per field; the windows disk leg degrades to "unknown" — the statfs syscall is unix-only) + filemem_onboard_mark (complete / declined / reask).
 ## 0.5.0 — 2026-12-03
 - New standing-directive lane (owner 2026-12-03): user-confirmed instruction-level rules (the user-verbatim evidence wall — LLM inference can never reach it) inject at the turn head via their own section preface; the 口B ×3 correction-repeat proposes on the pending panel, the owner confirms / declines / retires (retirement is the only exit, supersede, owner-authorized lane-local) / merges cross-project copies.
 - Recall self-evolution lane: the deterministic co-use learner (learn_recall, zero LLM) + the recall_policy distiller (host-LLM draft loop with the min-N gate + guardrail clamps), per-workspace overlays + knobs file.
