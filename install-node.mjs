@@ -5,9 +5,13 @@
 // branch over https (node's global fetch), verifies the checksum with
 // node:crypto (no sha256sum binary needed), and extracts with tar.
 //
-// Usage:  node install-node.mjs [rc1host]
+// Usage:  node install-node.mjs [rc1host|dshgo]
 //   no arg      = the full build (rc.5-generation hosts)
 //   rc1host     = the rc.1-host build (dsh-Go phone engine)
+//   dshgo       = the DSHGO variant (the dsh-go APP-native phone format:
+//   the data-plane engine + the native-half leg; phone-only, linux-arm64 PRoot;
+//   auto-lands in $DSH_HOME/dsh-go/plugins/filemem-dsh + auto-registers
+//   into the web profile via `dsh plugin --profile web add`)
 // The target platform is derived from the running node (arch + platform).
 import { spawnSync } from "node:child_process";
 import crypto from "node:crypto";
@@ -16,7 +20,7 @@ import os from "node:os";
 import path from "node:path";
 
 const BASE = "https://raw.githubusercontent.com/stennyc/filemem-dsh-dist/releases";
-const VARIANT = process.argv[2] === "rc1host" ? "rc1host" : "";
+const VARIANT = process.argv[2] === "rc1host" ? "rc1host" : process.argv[2] === "dshgo" ? "dshgo" : "";
 
 // platform -> the releases-branch target name
 function targetName() {
@@ -36,10 +40,10 @@ async function main() {
   const sumsUrl = BASE + "/SHA256SUMS";
   const sums = (await (await fetch(sumsUrl)).text()).trim().split("\n");
   const versions = [...new Set(sums.map((l) => {
-    const m = l.match(/filemem-dsh-([0-9][0-9.]*)(-rc1host)?-(?:linux|darwin|windows)-[\w]+\.tar\.gz/);
+    const m = l.match(/filemem-dsh-([0-9][0-9.]*)(-rc1host|-dshgo)?-(?:linux|darwin|windows)-[\w]+\.tar\.gz/);
     return m ? m[1] : null;
   }).filter(Boolean))].sort().pop();
-  const file = "filemem-dsh-" + versions + "-" + VARIANT + TARGET + ".tar.gz";
+  const file = "filemem-dsh-" + versions + (VARIANT ? "-" + VARIANT : "") + "-" + TARGET + ".tar.gz";
   const line = sums.find((l) => l.trimEnd().endsWith("  " + file) || l.includes("  " + file));
   if (!line) { console.error("no checksum row for " + file + " — check the variant flag"); process.exit(1); }
   const want = line.trim().split(/\s+/)[0];
@@ -58,6 +62,25 @@ async function main() {
   const dir = "filemem-dsh-" + versions;
   console.log("");
   console.log("extracted: " + path.join(process.cwd(), dir));
+  // The dshgo variant: the dsh-Go APP-native phone format — auto-land in the
+  // spec plugin dir + auto-register (the phone seat is the UNVERSIONED
+  // filemem-dsh, the engine reload picks up the new content).
+  if (VARIANT === "dshgo") {
+    const dshHome = process.env.DSH_HOME || "/root/.dsh";
+    const phone = fs.existsSync("/etc/dsh-app/runtime.json") || fs.existsSync(path.join(dshHome, "dsh-go"));
+    if (!phone) {
+      console.log("not a dsh-Go phone host — copy the extracted dir into your plugins dir and register manually");
+      return;
+    }
+    const seat = path.join(dshHome, "dsh-go", "plugins", "filemem-dsh");
+    fs.rmSync(seat, { recursive: true, force: true });
+    fs.cpSync(dir, seat, { recursive: true });
+    const add = spawnSync("dsh", ["plugin", "--profile", "web", "add", seat], { stdio: "inherit" });
+    console.log(add.status === 0
+      ? "registered into the web profile. restart the engine (the App's 引擎 page) to load the plugin."
+      : "auto-register failed (dsh CLI rc=" + add.status + ") — run: dsh plugin --profile web add " + seat);
+    return;
+  }
   console.log("next (in your terminal):  cp -r " + dir + " /root/.dsh/dsh-go/plugins/filemem-rc1");
   console.log("     then:  dsh plugin --profile <your-app-profile> add /root/.dsh/dsh-go/plugins/filemem-rc1");
 }
