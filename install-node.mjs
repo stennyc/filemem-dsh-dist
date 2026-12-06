@@ -62,9 +62,15 @@ async function main() {
   const dir = "filemem-dsh-" + versions;
   console.log("");
   console.log("extracted: " + path.join(process.cwd(), dir));
-  // The dshgo variant: the dsh-Go APP-native phone format — auto-land in the
-  // spec plugin dir + auto-register (the phone seat is the UNVERSIONED
-  // filemem-dsh, the engine reload picks up the new content).
+  // The dshgo variant (0.6.17, the 一包一 profile split, owner 2026-12-06
+  // decision_1796559103): the phone seat is its OWN BARE-NAME package
+  // (filemem-dshgo-native — the dsh-supercompress-dshgo-native model: the
+  // closed main package's subpath row can never associate the dshgo half,
+  // the manifest panels vanish on the phone; the bare-name seat owns the
+  // dshGo manifest + the panel handlers, the shared Go daemon rides the
+  // main-package path). The legacy main-package seat dir
+  // (plugins/filemem-dsh, the pre-0.6.17 leg-carrying install) is retired —
+  // the App's stale entry drops on the next engine restart.
   if (VARIANT === "dshgo") {
     const dshHome = process.env.DSH_HOME || "/root/.dsh";
     const phone = fs.existsSync("/etc/dsh-app/runtime.json") || fs.existsSync(path.join(dshHome, "dsh-go"));
@@ -72,12 +78,40 @@ async function main() {
       console.log("not a dsh-Go phone host — copy the extracted dir into your plugins dir and register manually");
       return;
     }
-    const seat = path.join(dshHome, "dsh-go", "plugins", "filemem-dsh");
+    // the highest version seen on the branch (the seat + the main share it).
+    const seatTar = "filemem-dshgo-native-" + versions + "-linux-arm64.tar.gz";
+    const seatLine = sums.find((l) => l.trimEnd().endsWith("  " + seatTar) || l.includes("  " + seatTar));
+    if (!seatLine) { console.error("no checksum row for " + seatTar + " — the seat package is not on the releases branch yet"); process.exit(1); }
+    const seatWant = seatLine.trim().split(/\s+/)[0];
+    console.log("fetching " + seatTar + " ...");
+    const seatBuf = Buffer.from(await (await fetch(BASE + "/" + seatTar)).arrayBuffer());
+    const seatGot = crypto.createHash("sha256").update(seatBuf).digest("hex");
+    if (seatGot !== seatWant) { console.error("CHECKSUM MISMATCH for " + seatTar); process.exit(1); }
+    console.log(seatTar + ": checksum ok");
+    const stmp = path.join(os.tmpdir(), seatTar);
+    fs.writeFileSync(stmp, seatBuf);
+    const s2 = spawnSync("tar", ["-xzf", stmp], { stdio: "inherit" });
+    if (s2.status !== 0) { console.error("seat tar extraction failed"); process.exit(1); }
+    fs.unlinkSync(stmp);
+    const seatDirName = "filemem-dshgo-native-" + versions;
+    const seat = path.join(dshHome, "dsh-go", "plugins", "filemem-dshgo-native");
     fs.rmSync(seat, { recursive: true, force: true });
-    fs.cpSync(dir, seat, { recursive: true });
+    fs.cpSync(seatDirName, seat, { recursive: true });
+    // the shared Go daemon path: the main package's dist/ (the seat's leg
+    // connects to it over IPC; the seat NEVER re-ships the daemon).
+    if (fs.existsSync(dir + "/dist")) {
+      const shared = path.join(dshHome, "dsh-go", "plugins", "dist");
+      fs.rmSync(shared, { recursive: true, force: true });
+      fs.cpSync(dir + "/dist", shared, { recursive: true });
+      console.log("shared daemon path updated: " + shared);
+    }
+    // the legacy main-package seat (the leg-carrying pre-0.6.17 form) retires.
+    const legacy = path.join(dshHome, "dsh-go", "plugins", "filemem-dsh");
+    fs.rmSync(legacy, { recursive: true, force: true });
+    console.log("legacy seat retired: " + legacy + " (the App's stale entry drops on the engine restart)");
     const add = spawnSync("dsh", ["plugin", "--profile", "web", "add", seat], { stdio: "inherit" });
     console.log(add.status === 0
-      ? "registered into the web profile. restart the engine (the App's 引擎 page) to load the plugin."
+      ? "registered. restart the engine (the App's 引擎 page): the bare-name seat loads, the stale legacy entry drops."
       : "auto-register failed (dsh CLI rc=" + add.status + ") — run: dsh plugin --profile web add " + seat);
     return;
   }
