@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "File memory",
+    "description": "Per-owner memory store driven by a resident Go daemon: 14 tool faces (write / retrieve / read / supersede / scoped delete / plan / scheduled / drafts / bringback / shared memory / worldview / export / handoff / promotion check) plus an L1 handoff face and an agent/pre-step waterfall. The write side auto-catches stated facts and decisions; the read side injects a recall block at the step tail. Dream consolidation ticks (merge / contradiction / distill / refine / alias mining) ride host turn boundaries with per-leg LLM budgets; every LLM leg fails soft to a deterministic floor, so a missing host LLM route degrades instead of crashing.",
+    "detail": "docs/DETAIL.md"
+  }
+}

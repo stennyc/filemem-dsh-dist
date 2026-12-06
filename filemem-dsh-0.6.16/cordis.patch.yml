@@ -1,0 +1,59 @@
+# filemem-dsh — Cordis plugin bundle patch.
+#
+# The bundle's dsh.bundle.patch points here. This row mounts the plugin by
+# module name; the profile's pnpm install of the bundle puts src/ (with
+# dist/filemem-go + the .ts modules) on the resolver path, so the `name`
+# below resolves to this bundle's bundle.ts entry.
+#
+# Config is restated per-row (patch replaces whole config, no merge — dsh-base
+# contract). Keep the host's other rows untouched; this row only ADDS ours.
+# New bundle (not in the host's default composition) mounts via `insert:` —
+# the same form the acp profile's mcp-hermes-filemem row uses. The row's
+# `name` resolves the bundle to its apply/inject entry (src/bundle.ts).
+#
+# The Go daemon path + store path are verbatim in this row; the shell (ipc.ts)
+# resolves tilde/relative values (contract hard rule 3). `inject` is declared
+# on the bundle module (src/bundle.ts) as ["llm"] for the L1 handoff face.
+- insert:
+    - id: filemem-dsh
+      name: '@stennyc/filemem-dsh'
+      config:
+        daemonPath: ../dist/filemem-go
+        storePath: ~/.dsh/filemem
+        k: 3
+        enablePreStep: true
+        enableRecall: true
+        # WG-4: the workspace reference-lane cap (volatile; the shell
+        # mirrors it into decay.json workspace_guard.reference_max).
+        workspaceRefMax: 3
+        # WG-4: the explicit retrieve face's opt-in workspace isolation
+        # (false = the P0-2 byte-stable full pool; true = the caller's
+        # live header.cwd -> projectKey becomes the baseline).
+        retrieveFilterDefault: false
+        # ── the panel knob batch 1 defaults (2026-11-21 owner「好多旋钮
+        # 没有」ruling; the values are the Go hot-read defaults verbatim —
+        # the shell mirrors EXPLICIT values into decay.json, so a field
+        # left empty in the panel = the Go default stands, unchanged).
+        # H6: the consolidation tick interval in minutes (0 = disabled).
+        consolidationIntervalMin: 30
+        # H6: the per-tick LLM budget N-cap.
+        consolidationMaxPerTick: 10
+        # C2: the S3 water-level backlog threshold (the early-tick leg;
+        # the watermark master switch stays env/patch-internal).
+        waterLevelThreshold: 3
+        # C4/C5: the supersede / coarse-filter overlap floor 0-1.
+        supersedeMinOverlap: 0.5
+        # C5: the per-session probe LLM budget (0 = both probe faces off).
+        probeBudgetPerSession: 3
+        # ── the panel knob batch 2 (N-cap family) defaults.
+        # C4: the supersede-confirm N-cap (overflow rolls to the next pass).
+        supersedeMaxConfirms: 5
+        # C5 ①/②: the dream-tick per-lane budgets.
+        mergeBudgetPerTick: 4
+        contradictionBudgetPerTick: 4
+        # ── the P4 central-memory knob face defaults (the sm_search
+        # central-pool face; explicit call args always win over these).
+        smConfirmedOnlyDefault: true
+        smTopKDefault: 50
+        # empty = the unfiltered pool (the byte-stable posture)
+        smAgentIdDefault: ""

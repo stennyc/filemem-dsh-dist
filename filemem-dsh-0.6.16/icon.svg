@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- filemem-dsh plugin icon: three stacked memory rows (the shard pool)
+       with a crescent moon (the dream-consolidation lane) over them.
+       Original artwork, CC0, no third-party assets. -->
+  <rect x="4" y="4" width="120" height="120" rx="24" fill="#0f172a"/>
+  <rect x="4" y="4" width="120" height="120" rx="24" fill="none" stroke="#334155" stroke-width="2"/>
+  <!-- dream crescent (top-right): a full circle minus an offset circle -->
+  <g transform="translate(84 20)">
+    <circle cx="14" cy="12" r="11" fill="#fbbf24"/>
+    <circle cx="19" cy="9" r="11" fill="#0f172a"/>
+  </g>
+  <!-- memory rows: three bars, left dots, decreasing width -->
+  <g>
+    <rect x="22" y="52" width="62" height="14" rx="7" fill="#38bdf8"/>
+    <circle cx="31" cy="59" r="4" fill="#0f172a"/>
+    <rect x="22" y="76" width="52" height="14" rx="7" fill="#34d399"/>
+    <circle cx="31" cy="83" r="4" fill="#0f172a"/>
+    <rect x="22" y="100" width="42" height="14" rx="7" fill="#f472b6"/>
+    <circle cx="31" cy="107" r="4" fill="#0f172a"/>
+  </g>
+</svg>

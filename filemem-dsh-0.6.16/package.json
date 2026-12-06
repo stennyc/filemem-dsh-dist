@@ -1,0 +1,108 @@
+{
+  "name": "@stennyc/filemem-dsh",
+  "version": "0.6.16-dshgo",
+  "description": "filemem-dsh — cross-session file memory for the DSH agent. dshgo build: the dsh-go native plugin (protocol v1) for the Android PRoot phone host (dsh-go 1.4.1+): the Go data plane + the 14-face tool surface as native cards + the ctx.dshGo half (panels / strip / turn note / tap actions). Install: dsh plugin --profile web add /root/.dsh/dsh-go/plugins/filemem-dsh",
+  "type": "module",
+  "main": "bundle.js",
+  "exports": {
+    ".": "./bundle.js",
+    "./client": "./client/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "中枢省",
+      "en": "Filemem"
+    },
+    "icon": "storage",
+    "contributes": {
+      "panels": [
+        {
+          "id": "overview",
+          "title": {
+            "zh": "记忆总览",
+            "en": "Overview"
+          },
+          "icon": "list",
+          "placement": [
+            "session.tab",
+            "features"
+          ]
+        },
+        {
+          "id": "drafts",
+          "title": {
+            "zh": "未决草稿",
+            "en": "Drafts"
+          },
+          "icon": "pending",
+          "placement": [
+            "session.tab"
+          ]
+        },
+        {
+          "id": "assign",
+          "title": {
+            "zh": "项目未定",
+            "en": "Unassigned"
+          },
+          "icon": "globe",
+          "placement": [
+            "session.tab",
+            "features"
+          ]
+        },
+        {
+          "id": "recurring",
+          "title": {
+            "zh": "指令簇",
+            "en": "Directives"
+          },
+          "icon": "pending",
+          "placement": [
+            "features"
+          ]
+        }
+      ]
+    }
+  },
+  "files": [
+    "bundle.js",
+    "dshgo",
+    "dist",
+    "dist-js",
+    "client",
+    "docs",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "dependencies": {},
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "engines": {
+    "node": ">=22.19",
+    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+  }
+}
