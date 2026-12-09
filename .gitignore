@@ -1,0 +1,4 @@
+# staged release build trees (the dist tarball-extract dirs, not source).
+# version-globbed so future 0.6.x / 0.7.x pairs stay ignored automatically.
+filemem-dsh-[0-9]*/
+filemem-dshgo-native-[0-9]*/
