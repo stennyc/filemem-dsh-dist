@@ -43,7 +43,10 @@ async function main() {
     const m = l.match(/filemem-dsh-([0-9][0-9.]*)(-rc1host|-dshgo)?-(?:linux|darwin|windows)-[\w]+\.tar\.gz/);
     return m ? m[1] : null;
   }).filter(Boolean))].sort().pop();
-  const file = "filemem-dsh-" + versions + (VARIANT ? "-" + VARIANT : "") + "-" + TARGET + ".tar.gz";
+  // 0.6.17: the dshgo leg fetches the FULL main package (the 一包一 profile
+  // split: the main tar no longer carries the dshgo leg — the bare-name
+  // seat package carries it; the -dshgo tarball name only existed ≤0.6.16).
+  const file = "filemem-dsh-" + versions + (VARIANT && VARIANT !== "dshgo" ? "-" + VARIANT : "") + "-" + TARGET + ".tar.gz";
   const line = sums.find((l) => l.trimEnd().endsWith("  " + file) || l.includes("  " + file));
   if (!line) { console.error("no checksum row for " + file + " — check the variant flag"); process.exit(1); }
   const want = line.trim().split(/\s+/)[0];
