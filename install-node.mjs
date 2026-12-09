@@ -46,7 +46,18 @@ async function main() {
   // 0.6.17: the dshgo leg fetches the FULL main package (the 一包一 profile
   // split: the main tar no longer carries the dshgo leg — the bare-name
   // seat package carries it; the -dshgo tarball name only existed ≤0.6.16).
-  const file = "filemem-dsh-" + versions + (VARIANT && VARIANT !== "dshgo" ? "-" + VARIANT : "") + "-" + TARGET + ".tar.gz";
+  // 0.6.27+: the phone main package is the rc1host VARIANT tarball
+  // (filemem-dsh-<ver>-rc1host-linux-arm64.tar.gz); the bare -linux-arm64
+  // main name only existed on the ≤0.6.17 channel era. The channel is
+  // latest-only (each batch replaces the prior set), so probe both: the
+  // rc1host naming first, the bare name as the ≤0.6.17 fallback.
+  let file;
+  if (VARIANT === "dshgo") {
+    const rc1file = "filemem-dsh-" + versions + "-rc1host-" + TARGET + ".tar.gz";
+    file = sums.some((l) => l.includes("  " + rc1file)) ? rc1file : "filemem-dsh-" + versions + "-" + TARGET + ".tar.gz";
+  } else {
+    file = "filemem-dsh-" + versions + (VARIANT ? "-" + VARIANT : "") + "-" + TARGET + ".tar.gz";
+  }
   const line = sums.find((l) => l.trimEnd().endsWith("  " + file) || l.includes("  " + file));
   if (!line) { console.error("no checksum row for " + file + " — check the variant flag"); process.exit(1); }
   const want = line.trim().split(/\s+/)[0];
